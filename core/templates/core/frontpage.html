@@ -1,0 +1,56 @@
+{% extends 'core/base.html' %}
+{% block title %}Welcome{% endblock %}
+{% load static %}
+
+
+{% block content %}
+
+<!-- HERO -->
+<section class="bg-gradient-to-r from-[#1C486F] to-[#2b5f86] text-white">
+    <div class="max-w-6xl mx-auto px-6 py-20 text-center">
+
+        <h1 class="text-4xl md:text-6xl font-bold">
+            Welcome to <span class="text-[#EF8121]">NovaMarket</span>
+        </h1>
+
+        <p class="mt-6 text-lg text-gray-200 max-w-2xl mx-auto">
+            Discover thousands of quality products at unbeatable prices.
+            Shop smarter, faster and easier with NovaMarket.
+        </p>
+
+        <a href="{% url 'shop' %}"
+           class="inline-block mt-10 px-8 py-4 rounded-xl bg-[#EF8121] hover:bg-orange-600 transition font-semibold shadow-lg">
+            Start Shopping
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="max-w-7xl mx-auto px-6 py-16">
+
+    <div class="text-center mb-12">
+
+        <h2 class="text-4xl font-bold text-[#1C486F]">
+            Featured Products
+        </h2>
+
+        <p class="mt-3 text-gray-500">
+            Discover some of our most popular products.
+        </p>
+
+    </div>
+
+
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {% for product in products %}
+           {% include 'product/partials/product_list_item.html' %}
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

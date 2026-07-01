@@ -1,0 +1,140 @@
+{% extends 'core/base.html' %}
+{% block title %}Login{% endblock %}
+{% load static %}
+
+{% block content %}
+
+<section class="min-h-screen bg-gray-50 pt-8 pb-12 px-6">
+    <div class="max-w-md mx-auto bg-white rounded-3xl shadow-xl p-10">
+
+        <!-- Title -->
+
+        <div class="text-center">
+
+            <h1 class="text-4xl font-bold text-[#1C486F]">
+                Welcome Back
+            </h1>
+
+            <p class="mt-3 text-gray-500">
+                Sign in to continue shopping with NovaMarket.
+            </p>
+
+        </div>
+
+        <!-- Form -->
+
+        <form method="post" action="." class="mt-10 space-y-6">
+
+            {% csrf_token %}
+
+            <!-- Email -->
+
+            <div>
+
+                <label class="block text-sm font-semibold text-gray-700">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your Username"
+                    class="mt-2 w-full px-5 py-4 rounded-xl border border-gray-300
+                           focus:outline-none
+                           focus:ring-2
+                           focus:ring-[#EF8121]
+                           focus:border-[#EF8121]
+                           transition">
+                {% for error in form.username.errors %}
+                       <p class="mt-2 text-sm text-red-600">
+                          {{ error }}
+                        </p>
+                {% endfor %}
+
+            </div>
+
+            <!-- Password -->
+
+            <div>
+
+                <label class="block text-sm font-semibold text-gray-700">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    class="mt-2 w-full px-5 py-4 rounded-xl border border-gray-300
+                           focus:outline-none
+                           focus:ring-2
+                           focus:ring-[#EF8121]
+                           focus:border-[#EF8121]
+                           transition">
+                {% for error in form.password.errors %}
+                       <p class="mt-2 text-sm text-red-600">
+                          {{ error }}
+                        </p>
+                {% endfor %}
+
+            </div>
+
+
+            <!-- Error -->
+
+        {% if form.non_field_errors %}
+           <div class="rounded-xl bg-red-50 border border-red-200 px-5 py-4">
+               {% for error in form.non_field_errors %}
+                  <p class="text-sm text-red-700">
+                    {{ error }}
+                  </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+
+            <!-- Button -->
+
+            <button
+                class="w-full py-4 rounded-xl
+                       bg-[#EF8121]
+                       text-white
+                       font-semibold
+                       text-lg
+                       hover:bg-orange-600
+                       transition
+                       shadow-lg">
+
+                Sign In
+
+            </button>
+
+        </form>
+
+    
+
+     <!-- Register -->
+
+        <div class="mt-8 text-center">
+
+            <p class="text-gray-500">
+
+                Don't have an account?
+
+                <a href="{% url 'signup' %}"
+                   class="font-semibold text-[#1C486F] hover:text-[#EF8121] transition">
+
+                    Create one
+
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

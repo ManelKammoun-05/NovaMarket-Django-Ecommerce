@@ -1,0 +1,393 @@
+{% extends 'core/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% load static %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-6 py-10">
+
+    <h1 class="text-4xl font-bold text-[#1C486F] mb-10">
+        Checkout
+    </h1>
+    <!-- Error Messages -->
+
+<div id="form-errors"
+     class="hidden mb-8 rounded-2xl border-l-4 border-red-500 bg-red-50 p-6 shadow">
+
+    <div class="flex items-start">
+
+        <!-- Icon -->
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-7 h-7 text-red-500 mt-1"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 9v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+
+        </svg>
+
+        <div class="ml-4">
+
+            <h3 class="text-lg font-bold text-red-700">
+                Please correct the following errors
+            </h3>
+
+            <ul id="error-list"
+                class="mt-3 list-disc list-inside text-red-600 space-y-1">
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+    
+<form id="checkout-form" method="post" action="{% url 'start_order' %}">
+        {% csrf_token %}
+    
+    <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- Checkout Form -->
+
+        <div class="w-full lg:w-3/4">
+
+            <!-- Shipping Information -->
+
+            <div class="mb-8 p-8 bg-white rounded-2xl shadow-md">
+
+                <h2 class="text-2xl font-bold text-[#1C486F] mb-6">
+                    Shipping Information
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+
+                        <label class="block mb-2 font-medium text-gray-700">
+                            First Name
+                        </label>
+
+                        <input
+                            name="first_name"
+                            type="text"
+                            value="{{ request.user.first_name }}"
+                            class="w-full px-5 py-3 rounded-xl border border-gray-300
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-[#EF8121]
+                                   focus:border-[#EF8121]
+                                   transition">
+
+                    </div>
+
+                    <div>
+
+                        <label class="block mb-2 font-medium text-gray-700">
+                            Last Name
+                        </label>
+
+                        <input
+                            name="last_name"
+                            type="text"
+                            value="{{ request.user.last_name }}"
+                            class="w-full px-5 py-3 rounded-xl border border-gray-300
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-[#EF8121]
+                                   focus:border-[#EF8121]
+                                   transition">
+
+                    </div>
+
+                </div>
+
+                <div class="mt-6">
+
+                    <label class="block mb-2 font-medium text-gray-700">
+                        Address
+                    </label>
+
+                    <input
+                        name="address"
+                        type="text"
+                        class="w-full px-5 py-3 rounded-xl border border-gray-300
+                               focus:outline-none
+                               focus:ring-2
+                               focus:ring-[#EF8121]
+                               focus:border-[#EF8121]
+                               transition">
+
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+
+                    <div>
+
+                        <label class="block mb-2 font-medium text-gray-700">
+                            Zip Code
+                        </label>
+
+                        <input
+                            name="zipcode"
+                            type="text"
+                            class="w-full px-5 py-3 rounded-xl border border-gray-300
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-[#EF8121]
+                                   focus:border-[#EF8121]
+                                   transition">
+
+                    </div>
+
+                    <div>
+
+                        <label class="block mb-2 font-medium text-gray-700">
+                            City / Place
+                        </label>
+
+                        <input
+                            name="place"
+                            type="text"
+                            class="w-full px-5 py-3 rounded-xl border border-gray-300
+                                   focus:outline-none
+                                   focus:ring-2
+                                   focus:ring-[#EF8121]
+                                   focus:border-[#EF8121]
+                                   transition">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Contact Information -->
+
+            <div class="mb-8 p-8 bg-white rounded-2xl shadow-md">
+
+                <h2 class="text-2xl font-bold text-[#1C486F] mb-6">
+                    Contact Information
+                </h2>
+
+                <div class="mb-6">
+
+                    <label class="block mb-2 font-medium text-gray-700">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        value="{{ request.user.email }}"
+                        class="w-full px-5 py-3 rounded-xl border border-gray-300
+                               focus:outline-none
+                               focus:ring-2
+                               focus:ring-[#EF8121]
+                               focus:border-[#EF8121]
+                               transition">
+
+                </div>
+
+                <div>
+
+                    <label class="block mb-2 font-medium text-gray-700">
+                        Phone Number
+                    </label>
+
+                    <input
+                        name="phone"
+                        type="tel"
+                        class="w-full px-5 py-3 rounded-xl border border-gray-300
+                               focus:outline-none
+                               focus:ring-2
+                               focus:ring-[#EF8121]
+                               focus:border-[#EF8121]
+                               transition">
+
+                </div>
+
+            </div>
+
+            <!-- Payment Information -->
+
+           <h2 class="text-2xl font-bold text-[#1C486F] mb-6">
+              Payment Method
+           </h2>
+
+<div class="rounded-2xl border border-orange-200 bg-orange-50 p-6">
+
+    <div class="flex items-center mb-4">
+
+        <div class="w-12 h-12 rounded-full bg-[#EF8121] flex items-center justify-center text-white text-xl">
+            💵
+        </div>
+
+        <div class="ml-4">
+
+            <h3 class="text-lg font-bold text-[#1C486F]">
+                Cash on Delivery
+            </h3>
+
+            <p class="text-gray-600">
+                Pay your order directly to the delivery agent upon arrival.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="border-t pt-4 mt-4">
+
+        <div class="flex justify-between mb-2">
+
+            <span>Shipping Fee</span>
+
+            <span class="font-bold text-[#EF8121]">
+                $8
+            </span>
+
+        </div>
+
+        <p class="text-gray-600 text-sm">
+
+            Estimated delivery:
+            <strong>3–5 business days.</strong>
+
+        </p>
+
+    </div>
+
+</div>
+        <!-- Summary -->
+
+        <div class="w-full lg:w-1/4">
+
+            <div class="bg-white rounded-2xl shadow-md p-6 sticky top-24">
+
+                <h2 class="text-2xl font-bold text-[#1C486F] mb-6">
+                    Order Summary
+                </h2>
+
+                <div class="flex justify-between items-center mb-6">
+
+                    <span class="font-medium text-gray-600">
+                        Total
+                    </span>
+
+                    <span class="text-2xl font-bold text-[#EF8121]">
+                        ${{ cart.get_total_cost }}
+                    </span>
+
+                </div>
+
+                <button
+                   id="checkout-btn"
+                   type="submit"
+                   class="block w-full text-center py-4 rounded-xl
+                          bg-[#EF8121]
+                          hover:bg-orange-600
+                          text-white
+                          font-semibold
+                          shadow-md
+                          hover:shadow-lg
+                          transition">
+
+                    Confirm Order
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+</form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+    const form = document.getElementById("checkout-form");
+
+    form.addEventListener("submit", function(event){
+        event.preventDefault();
+
+        let data = {
+        first_name: document.querySelector('input[name="first_name"]').value.trim(),
+        last_name: document.querySelector('input[name="last_name"]').value.trim(),
+        email: document.querySelector('input[name="email"]').value.trim(),
+        phone: document.querySelector('input[name="phone"]').value.trim(),
+        address: document.querySelector('input[name="address"]').value.trim(),
+        zipcode: document.querySelector('input[name="zipcode"]').value.trim(),
+        place: document.querySelector('input[name="place"]').value.trim()
+        };
+
+        let errors = validateForm(data);
+        if(errors.length > 0){
+            const errorBox = document.getElementById("form-errors");
+            const errorList = document.getElementById("error-list");
+            errorList.innerHTML = "";
+            errors.forEach(function(error){
+                errorList.innerHTML += `<li>${error}</li>`;
+            });
+
+        errorBox.classList.remove("hidden");
+        window.scrollTo({
+        top:0,
+        behavior:"smooth"
+        });
+        return;
+
+    }else{
+        document.getElementById("form-errors").classList.add("hidden");
+        form.submit();
+    }
+});
+
+
+
+    function validateForm(data){
+        let errors = [];
+
+        if(data.first_name === ''){
+           errors.push("• First name is required.");
+        }
+
+        if(data.last_name === ''){
+        errors.push("• Last name is required.");
+        }
+
+        if(data.email === ''){
+        errors.push("• Email address is required.");
+        }
+
+        if(data.phone === ''){
+        errors.push("• Phone number is required.");
+        }
+
+        if(data.address === ''){
+        errors.push("• Address is required.");
+        }
+
+        if(data.zipcode === ''){
+          errors.push("• Zip code is required.");
+        }
+
+        if(data.place === ''){
+           errors.push("• City is required.");
+        }
+
+    return errors;
+}
+
+
+</script>
+{% endblock %}

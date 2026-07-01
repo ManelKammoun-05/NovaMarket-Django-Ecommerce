@@ -1,0 +1,184 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto flex flex-wrap py-6 px-6 xl:px-0">
+    <div class="images w-full mb-6 lg:mb-0 lg:w-3/5">
+        <img
+        class="rounded-xl"
+        src="{% if product.image %}{{ product.image.url }}{% else %}https://via.placeholder.com/240x240{% endif %}"
+        alt="{{ product.name }}">
+
+    </div>
+
+    <div class="information w-full lg:w-2/5 lg:p-6">
+        <h1 class="text-2xl">{{ product.name }}</h1>
+        <p class="text-gray-400">{{ product.price }}</p>
+        {% if product.get_rating > 0 %}
+
+<div class="flex items-center mt-4">
+
+    <span class="text-yellow-400 text-xl mr-2">
+        ⭐
+    </span>
+
+    <span class="font-semibold text-[#1C486F]">
+        {{ product.get_rating }}/6
+    </span>
+
+</div>
+
+{% endif %}
+        <p class="mt-6 text-gray-700">{{ product.description }}</p>
+
+        <a href="#" 
+        class="inline-block mt-10 px-8 py-4 rounded-xl bg-[#EF8121] hover:bg-orange-600 transition font-semibold shadow-lg"
+        hx-get="{% url 'add_to_cart' product.id %}"
+        hx-target="#menu-cart-button"
+        hx-swap="outerHTML">
+            Add to cart
+        </a>
+
+    </div>
+
+    <div class="w-full mt-16">
+
+    <h2 class="text-3xl font-bold text-[#1C486F] mb-8">
+        Customer Reviews
+    </h2>
+
+    {% if request.user.is_authenticated %}
+
+    <div class="bg-white rounded-2xl shadow-lg p-8 mb-10">
+
+        <h3 class="text-xl font-semibold text-[#1C486F] mb-6">
+            Write a Review
+        </h3>
+
+        <form method="post" action=".">
+
+            {% csrf_token %}
+
+            <!-- Rating -->
+
+            <div class="mb-6">
+
+                <label class="block mb-2 font-medium text-gray-700">
+                    Rating
+                </label>
+
+                <select
+                    name="rating"
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3
+                           focus:ring-2 focus:ring-[#EF8121]
+                           focus:border-[#EF8121]">
+
+                    <option value="1">⭐ 1</option>
+                    <option value="2">⭐⭐ 2</option>
+                    <option value="3" selected>⭐⭐⭐ 3</option>
+                    <option value="4">⭐⭐⭐⭐ 4</option>
+                    <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                    <option value="6">⭐⭐⭐⭐⭐⭐ 6</option>
+
+                </select>
+
+            </div>
+
+            <!-- Comment -->
+
+            <div class="mb-6">
+
+                <label class="block mb-2 font-medium text-gray-700">
+                    Your Comment
+                </label>
+
+                <textarea
+                    name="content"
+                    rows="5"
+                    placeholder="Share your experience with this product..."
+                    class="w-full rounded-xl border border-gray-300 px-4 py-3
+                           focus:ring-2 focus:ring-[#EF8121]
+                           focus:border-[#EF8121] resize-none"></textarea>
+
+            </div>
+
+            <!-- Button -->
+
+            <button
+                class="bg-[#EF8121]
+                       hover:bg-orange-600
+                       text-white
+                       font-semibold
+                       px-8
+                       py-3
+                       rounded-xl
+                       shadow-md
+                       transition">
+
+                Submit Review
+
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+    <!-- Existing Reviews -->
+
+    {% for review in product.reviews.all %}
+
+    <div class="bg-white rounded-2xl shadow-md p-6 mb-6 hover:shadow-lg transition">
+
+        <div class="flex justify-between items-center mb-4">
+
+            <div class="text-[#EF8121] text-xl">
+
+                {% for i in "123456"|make_list %}
+
+                    {% if forloop.counter <= review.rating %}
+                        ⭐
+                    {% else %}
+                        ☆
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+            <span class="text-sm text-gray-500">
+                {{ review.created_at|date:"d M Y" }}
+            </span>
+
+        </div>
+
+        <p class="text-gray-700 leading-7">
+
+            {{ review.content }}
+
+        </p>
+
+    </div>
+
+    {% empty %}
+
+    <div class="bg-gray-100 rounded-2xl p-8 text-center">
+
+        <p class="text-gray-500 text-lg">
+
+            No reviews yet.
+
+            Be the first to review this product!
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,192 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmation | NovaMarket{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen bg-gray-50 flex items-center justify-center px-6 py-12">
+
+    <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="bg-[#1c486f] text-white text-center py-10">
+
+            <div class="mx-auto w-20 h-20 rounded-full bg-[#ef8121] flex items-center justify-center shadow-lg">
+
+                <!-- Check Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-10 h-10"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke="currentColor">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="3"
+                          d="M5 13l4 4L19 7"/>
+
+                </svg>
+
+            </div>
+
+            <h1 class="mt-6 text-4xl font-bold">
+                Thank You!
+            </h1>
+
+            <p class="mt-2 text-lg text-gray-200">
+                Order Confirmed!
+
+                Thank you for shopping with NovaMarket.
+            </p>
+
+        </div>
+
+        <!-- Order Details -->
+        <div class="p-8">
+
+            <div class="bg-gray-100 rounded-xl p-6 mb-8">
+
+                <div class="flex justify-between mb-4">
+
+                    <span class="font-semibold text-gray-600">
+                        Order Number
+                    </span>
+
+                    <span class="font-bold text-[#1c486f]">
+                        #{{ order.id }}
+                    </span>
+
+                </div>
+
+                <div class="flex justify-between mb-4">
+
+                    <span class="font-semibold text-gray-600">
+                        Order Date
+                    </span>
+
+                    <span>
+                        {{ order.created_at|date:"d M Y - H:i" }}
+                    </span>
+
+                </div>
+
+                <div class="flex justify-between mb-4">
+                    <span class="font-semibold text-gray-600">
+                       Products Total
+                    </span>
+
+                    <span class="font-semibold">
+                      ${{ order.get_total_price }}
+                    </span>
+
+                </div>
+
+                <div class="flex justify-between mb-4">
+
+                   <span class="font-semibold text-gray-600">
+                    Shipping Fee
+                   </span>
+
+                   <span class="font-semibold">
+                    $8
+                  </span>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="flex justify-between">
+
+                  <span class="font-semibold text-gray-700 text-lg">
+                    Total Amount
+                  </span>
+
+                  <span class="text-2xl font-bold text-[#ef8121]">
+                    ${{ order.get_total_price|add:8 }}
+                 </span>
+
+                </div>
+            <!-- Shipping Address -->
+
+            <h2 class="text-2xl font-bold text-[#1c486f] mb-4">
+                Shipping Information
+            </h2>
+
+            <div class="border rounded-xl p-5 mb-8">
+
+                <p class="font-semibold">
+                    {{ order.first_name }} {{ order.last_name }}
+                </p>
+
+                <p>{{ order.address }}</p>
+
+                <p>{{ order.zipcode }} {{ order.place }}</p>
+
+                <p>{{ order.phone }}</p>
+
+                <p>{{ order.email }}</p>
+
+            </div>
+
+            <!-- Delivery Information -->
+
+            <h2 class="text-2xl font-bold text-[#1c486f] mb-4">
+              Delivery Information
+            </h2>
+
+            <div class="border rounded-xl p-5 mb-8 bg-orange-50 border-orange-200">
+
+            <div class="flex justify-between mb-3">
+
+              <span class="font-semibold text-gray-600">
+                Estimated Delivery
+              </span>
+
+              <span class="font-semibold text-[#1c486f]">
+                3–5 Business Days
+              </span>
+
+            </div>
+
+        <div class="flex justify-between">
+
+        <span class="font-semibold text-gray-600">
+            Payment Method
+        </span>
+
+        <span class="font-semibold text-[#EF8121]">
+            Cash on Delivery
+        </span>
+
+    </div>
+
+</div>
+
+            <!-- Buttons -->
+
+            <div class="flex flex-col md:flex-row gap-4">
+
+                <a href="{% url 'myaccount' %}"
+                   class="flex-1 text-center py-3 rounded-xl bg-[#1c486f] text-white font-semibold hover:bg-[#163a59] transition">
+
+                    View My Orders
+
+                </a>
+
+                <a href="{% url 'frontpage' %}"
+                   class="flex-1 text-center py-3 rounded-xl bg-[#ef8121] text-white font-semibold hover:bg-orange-600 transition">
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

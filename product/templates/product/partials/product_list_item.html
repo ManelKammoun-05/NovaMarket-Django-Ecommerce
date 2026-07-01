@@ -1,0 +1,48 @@
+<div class="bg-white rounded-2xl shadow hover:shadow-xl transition overflow-hidden">
+
+    <a href="{% url 'product' product.slug %}">
+        <img src="{{ product.get_thumbnail }}"
+             alt="{{ product.name }}"
+             class="w-full h-60 object-cover">
+    </a>
+
+    <div class="p-5">
+
+        <div class="flex justify-between items-center">
+
+            <a href="{% url 'product' product.slug %}">
+                <h3 class="font-semibold text-lg">
+                    {{ product.name }}
+                </h3>
+            </a>
+
+            <a href="#"
+               hx-get="{% url 'add_to_cart' product.id %}"
+               hx-target="#menu-cart-button"
+               hx-swap="outerHTML"
+               class="text-[#1C486F] hover:text-[#EF8121] transition">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     fill="none"
+                     viewBox="0 0 24 24"
+                     stroke-width="1.5"
+                     stroke="currentColor"
+                     class="w-6 h-6">
+
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.417M7.5 14.25h9.75l1.5-7.5H6.327M7.5 14.25L5.25 5.25M7.5 14.25L6 19.5m10.5-5.25L18 19.5"/>
+
+                </svg>
+
+            </a>
+
+        </div>
+
+        <p class="mt-3 text-[#EF8121] font-bold text-xl">
+            ${{ product.price }}
+        </p>
+
+    </div>
+
+</div>
