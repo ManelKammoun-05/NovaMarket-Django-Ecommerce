@@ -296,8 +296,8 @@ Examples:
 
 **Manel Kammoun**
 
-* GitHub: Add your GitHub profile link
-* LinkedIn: Add your LinkedIn profile link
+* GitHub:[ Add your GitHub profile link](https://github.com/ManelKammoun-05)
+* LinkedIn: www.linkedin.com/in/manel-kammoun
 
 ---
 
